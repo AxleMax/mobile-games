@@ -1,0 +1,16 @@
+{
+  "name": "after-school-mobile-games",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "放学别走 · 面向手机的原创 HTML5 小游戏集合",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/create-pages.js",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "check": "npm test && npm run build && node scripts/check-dist.js"
+  },
+  "devDependencies": { "vite": "8.4.1" }
+}

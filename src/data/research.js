@@ -1,5 +1,5 @@
 /* Source-backed history and clearly separated creative memory scenes. */
-window.RetroResearch = {
+export const research = {
   verified: true,
   note: '来源说明：Tetris 与 Ravensburger 为官方来源；Breakout 来自 Museum of the Game；其余三项为二手百科，未独立复核原始史料。此处不推断中国玩家的普及比例或统一流行年代。游戏均为原创代码与绘图，不是任何历史作品的官方版本。',
   entries: {

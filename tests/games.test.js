@@ -1,18 +1,17 @@
-'use strict';
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-const Games = require('./games.js');
-let checks = 0;
-function test(name, run) { run(); checks++; console.log(`PASS ${name}`); }
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { GAMES } from '../src/games/catalog.js';
+import { rotate, collision } from '../src/games/blocks/engine.js';
+import { neighbors, makeMineBoard } from '../src/games/mines/engine.js';
+import { shuffle } from '../src/core/utils.js';
+const Games = Object.fromEntries(GAMES.map(g => [g.id, g.createEngine]));
+Games.helpers = { rotate, collision, neighbors, makeMineBoard, shuffle };
 function host() {
   const state = { ends:[], score:0, meta:'' };
   const ctx = new Proxy({}, { get(target, key) { return target[key] || (() => {}); }, set(target, key, value) { target[key] = value; return true; } });
   return { canvas:{ width:0, height:0, getContext:() => ctx }, sound() {}, announce() {}, report(score,meta) { state.score=score;state.meta=meta; }, end(value) { state.ends.push(value); }, state };
 }
 function deterministic(fn) { const random = Math.random; Math.random = () => .25; try { fn(); } finally { Math.random = random; } }
-test('Application scripts parse', () => { for (const file of ['app.js','research.js','server.js']) new vm.Script(fs.readFileSync(path.join(__dirname,file),'utf8'), { filename:file }); });
 test('Rotation and collision boundaries', () => {
   assert.deepEqual(Games.helpers.rotate([[1,1,1,1]]), [[1],[1],[1],[1]]);
   const board=Array.from({length:4},()=>[0,0,0,0]);board[3][1]=1;
@@ -60,4 +59,3 @@ test('Memory pairs can all be matched and score is finalized', () => {
 test('Memory mismatch lock and timeout', () => {
   deterministic(()=>{const deck=Games.helpers.shuffle([0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7]),h=host(),g=Games.memory(h,2);const a=0,b=deck.findIndex(v=>v!==deck[a]);g.pointer(45,50,'down');g.pointer(b%4*90+45,Math.floor(b/4)*100+50,'down');g.pointer(135,250,'down');assert.equal(g.points,0);g.update(850);g.update(60000);assert.equal(h.state.ends.length,1);assert.equal(h.state.ends[0].win,false);});
 });
-console.log(`\n${checks} checks passed. Canvas drawing uses a stub; real mobile/browser behavior still needs device acceptance testing.`);
