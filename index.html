@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<title>放学别走 · 童年游戏厅</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="贪吃蛇、俄罗斯方块、扫雷、打砖块、打地鼠、翻翻乐。六款原创实现的童年小游戏，手机打开就能玩。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=ZCOOL+QingKe+HuangYou&display=swap">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="4"></rect><path d="M7 12h5m-2.5-2.5v5M16 11h.01M18 14h.01M9 3h6"></path></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"></path></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"></path></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"></path></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"></path></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z" fill="currentColor" stroke="none"></path></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1Zm0 0v15"></path><path d="M6 8h3m6 0h3M6 12h3m6 0h3"></path></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0Zm0 2H3v3c0 3 2 4 5 4m9-7h4v3c0 3-2 4-5 4m-4 2v6m-4 1h8"></path></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm12 0a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"></path></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm12 0 5 6m0-6-5 6"></path></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"></path></symbol>
+<symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 13V5a2 2 0 0 1 4 0v7l2-2 5 3-1 6H9l-5-6 2-2 3 2Z"></path></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10m-3-8h5m-5 6h5"></path></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 4 12C-1 6 7 0 12 7c5-7 13-1 8 5Z"></path></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10A8 8 0 1 0 19 17M20 4v6h-6"></path></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6m0-10h.01"></path></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1h13l-3 4 3 4H5"></path></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M18 8a7 7 0 1 0 1 7M18 3v5h-5"></path></symbol>
+</defs></svg>
+<header class="site-header"><div class="wrap header-inner">
+  <button class="brand" data-route="hall" aria-label="放学别走，回到游戏大厅"><span class="brand-mark"><svg><use href="#i-game"></use></svg></span><span><span class="brand-name">放学别走</span><span class="brand-sub">童 年 游 戏 厅</span></span></button>
+  <nav class="top-nav" aria-label="主导航"><button class="nav-button active" data-route="hall"><svg><use href="#i-game"></use></svg>游戏大厅</button><button class="nav-button" data-route="memories"><svg><use href="#i-book"></use></svg>回忆图鉴</button><button class="nav-button" data-route="records"><svg><use href="#i-trophy"></use></svg>我的战绩</button></nav>
+  <div class="header-tools"><span class="open-sign">无限续币 · 免费开玩</span><button class="icon-button" data-action="sound" aria-label="开启音效" aria-pressed="false"><svg><use href="#i-mute"></use></svg></button></div>
+</div></header>
+<main id="hall-view" class="wrap main">
+  <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow">AFTER SCHOOL CLUB</div><h1 id="hero-title">再玩一局，<br><em>就写作业。</em></h1><p class="hero-description">那些舍不得按下关机键的下午，<br>现在，装进你的口袋。</p><div class="hero-actions"><button class="primary" data-route="snake">从贪吃蛇开始<svg><use href="#i-arrow"></use></svg></button><span class="hero-note">不用下载，快乐直接开机</span></div></div><div class="hero-visual"><span class="hero-sticker">今日份快乐 · 已充值</span><canvas id="hero-art" width="780" height="680" aria-label="原创绘制的复古掌机，绿色屏幕上是一条贪吃蛇" role="img"></canvas></div></section>
+  <div class="ticket-line"><span><svg><use href="#i-game"></use></svg><span id="game-total">童年经典，熟悉的手感</span></span><span><svg><use href="#i-touch"></use></svg>为手机重新设计</span><span><svg><use href="#i-coin"></use></svg>不花硬币，不用登录</span></div>
+  <section class="catalog" aria-labelledby="catalog-title"><div class="section-heading"><div><h2 class="section-title" id="catalog-title">今天，玩哪个？<small>PICK YOUR MEMORY</small></h2><p class="section-caption">课间十分钟，也够快乐一整天。</p></div><span class="catalog-count" id="catalog-count">06 GAMES</span></div><div class="filters" role="group" aria-label="按记忆场景筛选"><button class="filter active" data-filter="all" aria-pressed="true">全部游戏</button><button class="filter" data-filter="handheld" aria-pressed="false">按键掌机</button><button class="filter" data-filter="computer" aria-pressed="false">电脑课</button><button class="filter" data-filter="arcade" aria-pressed="false">街机角</button></div><div class="games-grid" id="games-grid"></div></section>
+  <aside class="after-school"><svg><use href="#i-heart"></use></svg><div><strong>长大以后，也可以为快乐留一会儿。</strong><p>没有广告，没有体力条。玩累了记得看看远处，作业也不会自己写完。</p></div></aside>
+  <footer class="site-footer"><span class="footer-wordmark">快乐，不必长大。</span><span>经典玩法 · 原创实现与绘图 · 致小时候的我们</span><p class="analytics-note">本站使用 Cloudflare Web Analytics 统计汇总访问情况与性能，不上传游戏成绩。<a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">了解访问统计</a></p></footer>
+</main>
+<main id="memories-view" class="wrap main" hidden><header class="page-heading"><div class="eyebrow">THE MEMORY ALBUM</div><h1>一打开，就回到那年。</h1><p>熟悉的经典玩法，一个个童年片段。这里记录游戏的来处，也留下我们为什么想把它们带回来的理由。</p></header><div class="research-note">游戏的诞生年份，不等于你第一次玩到它的年份。下方历史说明与「记忆场景」分开呈现；记忆场景是面向 90 后、00 后的设计联想，不代表每个人的童年经历。</div><div id="history-grid" class="history-grid"></div><p class="research-status" id="research-status"></p></main>
+<main id="records-view" class="wrap main" hidden><header class="page-heading"><div class="eyebrow">YOUR LITTLE ACHIEVEMENTS</div><h1>小时候的好胜心，还在。</h1><p>不和别人比。把这一局，留给刚刚全神贯注的自己。</p></header><div class="record-intro"><svg><use href="#i-trophy"></use></svg><div><h2 id="collection-title">你的游戏小集章</h2><p>每完成一局，就点亮一张卡带。胜负都算，认真玩过就值得。</p></div></div><div id="stamp-grid" class="stamp-grid"></div><div class="section-heading"><div><h2 class="section-title">这次的游戏记录</h2><p class="section-caption">按时间倒序 · 不同游戏和难度不混排行</p></div><button class="text-button" data-route="hall">再去玩一局<svg><use href="#i-arrow"></use></svg></button></div><div id="records-content"></div><p class="privacy-note">成绩仅在本次页面访问中保留，刷新或关闭后会清空；没有云同步、账号或全球排行榜。音效与难度偏好会尝试保存在本机，不影响游玩。</p></main>
+<main id="game-view" class="wrap play-wrap" hidden><div class="play-header"><button class="back-button" data-action="leave"><svg><use href="#i-left"></use></svg>游戏厅</button><div class="play-title"><h1 id="play-title">贪吃蛇</h1><p id="play-subtitle">熟悉的按键，熟悉的快乐</p></div><button class="pause-button" data-action="pause" aria-label="暂停游戏"><svg><use href="#i-pause"></use></svg></button></div><section class="game-machine" aria-label="游戏机"><div class="game-hud"><div><span class="score-label">本局得分</span><span class="score-value" id="game-score">0000</span></div><div class="hud-meta"><div id="game-meta">准备开机</div><div class="hud-best" id="game-best">本次访问 · 同难度最佳 —</div></div></div><div class="board-wrap"><canvas id="game-canvas" class="game-canvas" width="360" height="360" tabindex="0" aria-label="游戏画面。请先阅读玩法说明。"></canvas></div><div class="controls" id="game-controls"></div><p class="play-tip" id="play-tip"></p></section><div class="game-bottom"><button class="text-button" data-action="rules"><svg><use href="#i-info"></use></svg>玩法说明</button><button class="text-button" data-action="restart"><svg><use href="#i-refresh"></use></svg>重新开始</button><button class="text-button" data-action="sound" aria-label="开启音效" aria-pressed="false"><svg><use href="#i-mute"></use></svg><span>音效关闭</span></button></div></main>
+<nav class="bottom-nav" aria-label="手机导航"><button class="nav-button active" data-route="hall"><svg><use href="#i-game"></use></svg>游戏大厅</button><button class="nav-button" data-route="memories"><svg><use href="#i-book"></use></svg>回忆图鉴</button><button class="nav-button" data-route="records"><svg><use href="#i-trophy"></use></svg>我的战绩</button></nav>
+<dialog id="game-modal" class="game-modal" aria-labelledby="modal-title"><div id="modal-content" class="modal-content"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div><div class="sr-only" id="announcement" aria-live="polite"></div>
+<noscript><div class="noscript">游戏需要 JavaScript。请在浏览器中启用 JavaScript 后重新打开。</div></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
